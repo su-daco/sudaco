@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sudaco | お仕事募集中</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ヘッダー：ロゴ（クリックでhomeへ）とメニュー -->
+  <header class="site-header" id="top">
+    <a class="logo" href="#top">
+      <img src="images/logo.png" alt="タコのロゴ（homeに戻る）">
+    </a>
+    <nav>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#top">home</a></li>
+        <li><a class="nav-link" href="#work">work</a></li>
+        <li><a class="nav-link" href="#profile">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- home：「私を見つけてください」をクリックすると found.html へ -->
+    <section class="home" id="home">
+      <h2 class="section-title">home</h2>
+      <a class="find-link" href="found.html">私を見つけてください</a>
+    </section>
+
+    <!-- work と Profile をまとめる枠。タコ柄の背景画像を「1枚絵」として全体に敷く -->
+    <div class="pattern">
+
+      <!-- work：作品一覧 -->
+      <section class="work" id="work">
+        <h2 class="section-title">work</h2>
+
+        <!-- 画像とタイトルは同じボタン（label）。クリックで大きい画像が表示され、もう一度クリックで閉じる -->
+        <div class="work-list">
+
+          <article class="work-item">
+            <input class="work-check" type="checkbox" id="work-showa">
+            <label class="work-button" for="work-showa">
+              <img class="work-thumb" src="images/showa-oyaji.jpg" alt="昭和のオヤジの作品サムネイル">
+              <span class="work-title">昭和のオヤジ</span>
+            </label>
+            <label class="work-modal" for="work-showa">
+              <img class="work-modal-img" src="images/showa-oyaji.jpg" alt="昭和のオヤジ（拡大表示）">
+            </label>
+          </article>
+
+          <article class="work-item">
+            <input class="work-check" type="checkbox" id="work-bosyu">
+            <label class="work-button" for="work-bosyu">
+              <img class="work-thumb" src="images/mochigumaan.jpg" alt="もちぐまん募集中の作品サムネイル">
+              <span class="work-title">ガオォー</span>
+            </label>
+            <label class="work-modal" for="work-bosyu">
+              <img class="work-modal-img" src="images/mochigumaan.jpg" alt="もちぐまん募集中（拡大表示）">
+            </label>
+          </article>
+
+          <article class="work-item">
+            <input class="work-check" type="checkbox" id="work-yakisoba">
+            <label class="work-button" for="work-yakisoba">
+              <img class="work-thumb" src="images/cup-yakisoba.jpg" alt="カップ焼きそばの作品サムネイル">
+              <span class="work-title">カップ焼きそば</span>
+            </label>
+            <label class="work-modal" for="work-yakisoba">
+              <img class="work-modal-img" src="images/cup-yakisoba.jpg" alt="カップ焼きそば（拡大表示）">
+            </label>
+          </article>
+
+        </div>
+
+        <!-- 動画：自動再生・ミュート・ループ・インライン再生。
+             controls で 再生ボタン／ミュート／全画面（拡大縮小）／シークバー／その他オプション が使える -->
+        <article class="video-item">
+          <video class="work-video" src="images/fushinsha.mp4" poster="images/fushinsha-poster.jpg"
+                 autoplay muted loop playsinline controls>
+            お使いのブラウザは動画に対応していません。
+          </video>
+          <h3 class="work-title">不審者</h3>
+        </article>
+      </section>
+
+      <!-- Profile：自己紹介 -->
+      <section class="profile" id="profile">
+        <h2 class="section-title">Profile</h2>
+
+        <article class="profile-card">
+          <div class="profile-head">
+            <h3 class="profile-name">sudaco</h3>
+            <img class="profile-photo" src="images/profile.jpg" alt="sudacoのプロフィール画像">
+          </div>
+          <p class="profile-text">映像制作の現場で、コツコツと経験を積み重ねてきたクリエイターです。</p>
+          <p class="profile-text">アニメのデジタル撮影・コンポジットを軸に、テレビ番組の制作進行や編集、報道ディレクター、報道記者、YouTube動画制作など、いろんなジャンルの映像づくりに関わってきました。</p>
+          <p class="profile-text">急な変更やタイトなスケジュールでも、作り手の意図を大切にしながら、丁寧で柔軟な対応を心がけています。最近はWeb動画やデザインの学びも取り入れ、新しい表現にもワクワクしながら挑戦中です。</p>
+        </article>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- フッター：ヘッダーと同じ構成 -->
+  <footer class="site-header site-footer">
+    <a class="logo" href="#top">
+      <img src="images/logo.png" alt="タコのロゴ（homeに戻る）">
+    </a>
+    <nav>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#top">home</a></li>
+        <li><a class="nav-link" href="#work">work</a></li>
+        <li><a class="nav-link" href="#profile">Profile</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+@charset "UTF-8";
+
+/* 共通部分
+------------------------------- */
+/* 色の目安：水色の帯 #ccffff／青い文字・枠線 #1a4fff／ほぼ白の背景 #f8fdff */
+* {
+  box-sizing: border-box; /* 余白や枠線を含めてサイズを計算する（はみ出し防止） */
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.8;
+  color: #222;
+  background-color: #f8fdff;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%; /* 画像・動画は画面幅に合わせて縮む */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* セクションの見出し（home / work / Profile） */
+.section-title {
+  margin: 0;
+  padding: 16px 20px 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #9fbcff;
+  /* 文字に影をつけて立体的に見せる（text-shadowはリスト外：ワイヤーフレームの装飾を再現するため） */
+  text-shadow: 2px 2px 3px rgba(26, 79, 255, 0.5);
+}
+
+/* 作品タイトル・ボタンの文字（青＋影） */
+.work-title {
+  display: block;
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  color: #1a4fff;
+  text-shadow: 1px 1px 2px rgba(0, 180, 255, 0.6);
+}
+
+/* タコ柄の背景（workとProfileをまとめた枠に、1枚絵として敷く） */
+.pattern {
+  background-color: #f8fdff;
+  background-image: url("../images/octopus-bg.jpg");
+  background-size: cover;      /* 枠いっぱいに1枚で表示（繰り返さない） */
+  background-position: top center;
+}
+
+/* ヘッダー・フッター（共通）
+------------------------------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: #ccffff;
+}
+
+.logo img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  /* ロゴはホバーしても大きくしない（アニメーションなし） */
+}
+
+.nav-list {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-link {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #111;
+  transition: transform 0.2s;
+}
+
+/* メニューにカーソルを乗せると一回り大きくなる */
+.nav-link:hover {
+  transform: scale(1.2);
+}
+
+/* メインビジュアル（home）
+------------------------------- */
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 430px;
+  background-color: #fff;
+}
+
+.home .section-title {
+  align-self: flex-start; /* 見出しは左上に置く */
+}
+
+.find-link {
+  margin: auto 0; /* 上下の余白を自動にして、残りの空間の真ん中に置く */
+  padding: 12px 20px;
+  font-size: 14px;
+  color: #222;
+  transition: transform 0.2s;
+}
+
+/* .find-link:hover {
+  transform: scale(1.3);
+  color: #1a4fff;
+} */
+
+/* work（作品一覧）
+------------------------------- */
+.work {
+  padding-bottom: 280px;
+}
+
+.work-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 24px 12px;
+  max-width: 900px;
+  margin: 16px auto 0;
+  padding: 0 16px;
+}
+
+.work-item {
+  width: 120px;
+}
+
+/* チェックボックスは見せない（画像とタイトルのlabelがボタンの代わり） */
+.work-check {
+  display: none;
+}
+
+/* 画像とタイトルをまとめた1つのクリックボタン */
+.work-button {
+  display: block;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+/* ボタン全体（画像＋タイトル）が一回り大きくなる */
+.work-button:hover {
+  transform: scale(1.1);
+}
+
+.work-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 3px solid #1a4fff;
+  box-shadow: 4px 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* 拡大表示（クリックで開く）：最初は非表示 */
+.work-modal {
+  display: none;
+  position: fixed; /* 画面全体に固定して重ねる（リスト外：拡大表示に必要） */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+}
+
+/* チェックが入ったら表示。もう一度クリックするとチェックが外れて閉じる */
+.work-check:checked ~ .work-modal {
+  display: flex;
+}
+
+.work-modal-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* 動画 */
+.video-item {
+  max-width: 560px;
+  margin: 40px auto 0;
+  padding: 0 16px;
+}
+
+.work-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background-color: #000;
+  border: 3px solid #1a4fff;
+  box-shadow: 4px 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Profile（自己紹介）
+------------------------------- */
+.profile {
+  padding-bottom: 48px;
+}
+
+.profile-card {
+  max-width: 960px;
+  margin: 24px 16px 0;
+  padding: 20px 16px 12px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 2px solid #1a4fff;
+  border-radius: 24px;
+}
+
+.profile-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.1em;
+  color: #1a4fff;
+  text-shadow: 1px 1px 2px rgba(0, 180, 255, 0.6);
+}
+
+.profile-photo {
+  width: 90px;
+  aspect-ratio: 412 / 512;
+  object-fit: cover;
+  border: 3px solid #1a4fff;
+  box-shadow: 4px 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.profile-text {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.08em;
+  color: #222;
+}
+
+/* 見つけたページ（found.html）
+------------------------------- */
+.found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 48px;
+  background-color: #f8fdff;
+}
+
+.found-image {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.found-message {
+  margin: 20px 0 0;
+  font-size: 20px;
+  text-align: center;
+  color: #1a4fff;
+  text-shadow: 1px 1px 2px rgba(0, 180, 255, 0.6);
+}
+
+/* フッター
+------------------------------- */
+.site-footer {
+  /* 構成はヘッダーと同じなので、共通クラス .site-header のスタイルをそのまま使う */
+  margin: 0;
+}
+
+/* PC表示
+------------------------------- */
+@media (min-width: 800px) {
+
+  .site-header {
+    padding: 8px 40px 8px 12px;
+  }
+
+  .logo img {
+    width: 88px;
+    height: 88px;
+  }
+
+  .nav-list {
+    gap: 48px;
+  }
+
+  .nav-link {
+    font-size: 24px;
+  }
+
+  .section-title {
+    padding: 20px 52px 0;
+    font-size: 40px;
+  }
+
+  .home {
+    min-height: 800px;
+  }
+
+  .find-link {
+    font-size: 13px;
+  }
+
+  .work-list {
+    justify-content: center;
+    gap: 24px 120px;
+  }
+
+  .work-item {
+    width: 140px;
+  }
+
+  .work-title {
+    font-size: 18px;
+  }
+
+  .video-item {
+    margin-top: 56px;
+  }
+
+  .profile-card {
+    margin: 40px auto;
+    padding: 24px 40px 16px;
+  }
+
+  .profile-head {
+    gap: 40px;
+  }
+
+  .profile-name {
+    font-size: 36px;
+  }
+
+  .profile-photo {
+    width: 105px;
+  }
+
+  .profile-text {
+    font-size: 16px;
+  }
+
+  .found {
+    padding-top: 0;
+  }
+
+  .found-image {
+    max-width: 760px;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .found-message {
+    font-size: 28px;
+  }
+}
